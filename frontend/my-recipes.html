@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Recipes - RecipeHub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <a href="index.html" class="logo">
+            🍳 RecipeHub
+        </a>
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="add-recipe.html">
+                Add Recipe
+            </a>
+
+            <a
+                href="my-recipes.html"
+                class="active"
+            >
+                My Recipes
+            </a>
+
+            <button
+                class="logout-btn"
+                onclick="logout()"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h2>👤 My Recipes</h2>
+
+        <p>
+            Recipes published by you
+        </p>
+
+    </header>
+
+
+    <!-- RECIPES -->
+
+    <main id="recipes">
+
+        <p style="text-align:center;">
+            Loading your recipes...
+        </p>
+
+    </main>
+
+
+    <script src="js/recipes.js"></script>
+
+
+    <script>
+
+        // CHECK LOGIN
+
+        if (!localStorage.getItem("token")) {
+
+            alert("Please login first.");
+
+            window.location.href = "login.html";
+
+        }
+
+
+        // LOGOUT
+
+        function logout() {
+
+            localStorage.removeItem("token");
+
+            localStorage.removeItem("user");
+
+            window.location.href = "login.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

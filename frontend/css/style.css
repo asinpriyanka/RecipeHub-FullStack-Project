@@ -1,0 +1,645 @@
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff3e6;
+    color: #2d1b36;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =====================================
+   NAVIGATION BAR
+===================================== */
+
+nav {
+    width: 100%;
+    min-height: 70px;
+
+    background: #4b1f3f;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 14px 8%;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+
+/* Logo */
+
+.logo {
+    color: #ffd166;
+
+    font-size: 25px;
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    transition: 0.2s;
+}
+
+.logo:hover {
+    transform: scale(1.04);
+}
+
+
+/* Navigation Links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #fff4e6;
+
+    padding: 9px 14px;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    background: #7a315c;
+}
+
+
+/* Active Navigation Link */
+
+.nav-links .active {
+    background: #ff8c42;
+    color: white;
+}
+
+
+/* Logout Button */
+
+.logout-btn {
+    background: #e85d75;
+    color: white;
+
+    border: none;
+
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    background: #c7445d;
+
+    transform: translateY(-1px);
+}
+
+
+/* =====================================
+   HERO / HEADER
+===================================== */
+
+header {
+    width: 100%;
+
+    text-align: center;
+
+    padding: 75px 20px 55px;
+
+    background: linear-gradient(
+        135deg,
+        #ff8c42,
+        #ffb347,
+        #ffd166
+    );
+
+    color: #3b1830;
+}
+
+header h2 {
+    font-size: 42px;
+
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 17px;
+
+    margin-bottom: 25px;
+}
+
+
+/* Search Bar */
+
+#search {
+    display: block;
+
+    width: 100%;
+    max-width: 600px;
+
+    margin: 0 auto;
+
+    padding: 15px 18px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    font-size: 16px;
+
+    outline: none;
+
+    background: #fffaf5;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+#search:focus {
+    box-shadow:
+        0 0 0 3px rgba(75, 31, 63, 0.3);
+}
+
+
+/* =====================================
+   RECIPE GRID
+===================================== */
+
+#recipes {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 40px 20px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(280px, 1fr));
+
+    gap: 25px;
+
+    align-items: stretch;
+}
+
+
+/* =====================================
+   RECIPE CARD
+===================================== */
+
+.card {
+    background: #fff7ed;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    border: 1px solid #ffd6a5;
+
+    box-shadow:
+        0 6px 20px rgba(75, 31, 63, 0.12);
+
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 14px 35px rgba(75, 31, 63, 0.20);
+}
+
+
+/* Recipe Image */
+
+.recipe-image {
+    width: 100%;
+
+    height: 210px;
+
+    object-fit: cover;
+
+    display: block;
+
+    flex-shrink: 0;
+}
+
+
+/* Recipe Title */
+
+.card h3 {
+    padding: 20px 20px 8px;
+
+    color: #4b1f3f;
+
+    font-size: 22px;
+
+    line-height: 1.3;
+}
+
+
+/* Recipe Text */
+
+.card p {
+    padding: 5px 20px;
+
+    color: #70485d;
+
+    line-height: 1.5;
+
+    word-wrap: break-word;
+}
+
+
+/* =====================================
+   CARD BUTTON ALIGNMENT
+===================================== */
+
+.card button {
+    margin:
+        auto 8px 20px 20px;
+
+    padding: 10px 15px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #ff8c42;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+.card button:hover {
+    background: #e87530;
+
+    transform: translateY(-2px);
+}
+
+
+/* Optional Edit Button */
+
+.edit-btn {
+    background: #4b1f3f !important;
+}
+
+.edit-btn:hover {
+    background: #6b2a58 !important;
+}
+
+
+/* Optional Delete Button */
+
+.delete-btn {
+    background: #e85d75 !important;
+}
+
+.delete-btn:hover {
+    background: #c7445d !important;
+}
+
+
+/* =====================================
+   FORMS
+===================================== */
+
+.form {
+    width: 90%;
+    max-width: 560px;
+
+    margin: 60px auto;
+
+    padding: 35px;
+
+    background: #fff7ed;
+
+    border: 1px solid #ffd6a5;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 35px rgba(75, 31, 63, 0.15);
+}
+
+
+/* Form Title */
+
+.form h2 {
+    text-align: center;
+
+    margin-bottom: 25px;
+
+    font-size: 27px;
+
+    color: #4b1f3f;
+}
+
+
+/* Form Inputs */
+
+.form input,
+.form textarea {
+    display: block;
+
+    width: 100%;
+
+    padding: 13px;
+
+    margin: 10px 0;
+
+    border: 1px solid #f0b37e;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    outline: none;
+
+    background: #fffdf9;
+
+    color: #2d1b36;
+
+    transition: 0.2s;
+}
+
+
+/* Input Focus */
+
+.form input:focus,
+.form textarea:focus {
+    border-color: #ff8c42;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 140, 66, 0.20);
+}
+
+
+/* Textarea */
+
+.form textarea {
+    min-height: 110px;
+
+    resize: vertical;
+}
+
+
+/* Form Label */
+
+.form label {
+    display: block;
+
+    margin-top: 15px;
+    margin-bottom: 5px;
+
+    font-weight: bold;
+
+    color: #4b1f3f;
+}
+
+
+/* File Input */
+
+.form input[type="file"] {
+    background: #fffdf9;
+
+    cursor: pointer;
+}
+
+
+/* Form Button */
+
+.form button {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 15px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #4b1f3f;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.form button:hover {
+    background: #6b2a58;
+
+    transform: translateY(-2px);
+}
+
+
+/* Form Links */
+
+.form p {
+    text-align: center;
+
+    margin-top: 15px;
+
+    color: #70485d;
+}
+
+.form p a {
+    color: #e87530;
+
+    font-weight: bold;
+}
+
+
+/* =====================================
+   SUCCESS / ERROR MESSAGE
+===================================== */
+
+#msg {
+    text-align: center;
+
+    margin-top: 15px;
+
+    min-height: 20px;
+
+    color: #c7445d;
+
+    font-size: 14px;
+}
+
+
+/* =====================================
+   EMPTY RECIPE MESSAGE
+===================================== */
+
+#recipes > p {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    color: #70485d;
+
+    font-size: 17px;
+
+    padding: 30px;
+}
+
+
+/* =====================================
+   COMMENTS SECTION
+===================================== */
+
+.comments {
+    padding: 0 20px 15px;
+}
+
+.comment {
+    background: #ffe8d1;
+
+    padding: 10px;
+
+    margin-top: 8px;
+
+    border-radius: 8px;
+
+    color: #4b1f3f;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+
+        justify-content: center;
+
+        gap: 15px;
+
+        padding: 15px;
+    }
+
+    .nav-links {
+        width: 100%;
+
+        justify-content: center;
+    }
+
+    header {
+        padding: 50px 15px 40px;
+    }
+
+    header h2 {
+        font-size: 30px;
+    }
+
+    #search {
+        max-width: 100%;
+    }
+
+    #recipes {
+        grid-template-columns: 1fr;
+
+        padding: 25px 15px;
+    }
+
+    .form {
+        width: 92%;
+
+        margin: 35px auto;
+
+        padding: 25px 20px;
+    }
+}
+
+
+/* =====================================
+   SMALL MOBILE DEVICES
+===================================== */
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        gap: 5px;
+    }
+
+    .nav-links a,
+    .logout-btn {
+        padding: 8px 10px;
+
+        font-size: 13px;
+    }
+
+    header h2 {
+        font-size: 27px;
+    }
+
+    .card h3 {
+        font-size: 20px;
+    }
+
+    .recipe-image {
+        height: 190px;
+    }
+
+}

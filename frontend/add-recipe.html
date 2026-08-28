@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Recipe - RecipeHub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <a href="index.html" class="logo">
+            🍳 RecipeHub
+        </a>
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="add-recipe.html" class="active">
+                Add Recipe
+            </a>
+
+            <a href="my-recipes.html">
+                My Recipes
+            </a>
+
+            <button
+                class="logout-btn"
+                onclick="logout()"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ADD RECIPE FORM -->
+
+    <section class="form">
+
+        <h2>➕ Add Recipe</h2>
+
+        <input
+            id="title"
+            placeholder="Recipe title"
+        >
+
+        <input
+            id="category"
+            placeholder="Category"
+        >
+
+        <input
+            id="time"
+            placeholder="Cooking time"
+        >
+
+        <textarea
+            id="description"
+            placeholder="Recipe description"
+        ></textarea>
+
+        <textarea
+            id="ingredients"
+            placeholder="Ingredients (one per line)"
+        ></textarea>
+
+        <textarea
+            id="instructions"
+            placeholder="Instructions (one per line)"
+        ></textarea>
+
+        <label>Select Recipe Image</label>
+
+        <input
+            type="file"
+            id="image"
+            accept="image/*"
+        >
+
+        <button onclick="addRecipe()">
+            Publish Recipe
+        </button>
+
+        <p id="msg"></p>
+
+    </section>
+
+
+    <script src="js/recipes.js"></script>
+
+    <script>
+
+        // CHECK LOGIN
+
+        if (!localStorage.getItem("token")) {
+
+            alert("Please login first.");
+
+            window.location.href = "login.html";
+
+        }
+
+
+        // LOGOUT
+
+        function logout() {
+
+            localStorage.removeItem("token");
+
+            localStorage.removeItem("user");
+
+            window.location.href = "login.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>RecipeHub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <a href="index.html" class="logo">
+        🍳 RecipeHub
+    </a>
+
+
+    <div class="nav-links">
+
+        <a href="index.html" class="active">
+            Home
+        </a>
+
+
+        <a href="add-recipe.html" id="addRecipeLink">
+            Add Recipe
+        </a>
+
+
+        <a href="my-recipes.html" id="myRecipesLink">
+            My Recipes
+        </a>
+
+
+        <a href="login.html" id="loginLink">
+            Login
+        </a>
+
+
+        <a href="signup.html" id="signupLink">
+            Sign Up
+        </a>
+
+
+        <button
+            id="logoutBtn"
+            class="logout-btn"
+            onclick="logout()"
+        >
+            Logout
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <h2>Discover Delicious Recipes</h2>
+
+    <p>
+        Explore and share your favourite recipes
+    </p>
+
+
+    <input
+        id="search"
+        placeholder="Search recipes..."
+    >
+
+</header>
+
+
+<!-- ================= RECIPES ================= -->
+
+<main id="recipes">
+
+    <p style="text-align:center;">
+        Loading recipes...
+    </p>
+
+</main>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="js/recipes.js"></script>
+
+
+<script>
+
+    // ==============================
+    // GET LOGIN TOKEN
+    // ==============================
+
+    const token =
+        localStorage.getItem("token");
+
+
+    // ==============================
+    // GET NAVIGATION ELEMENTS
+    // ==============================
+
+    const loginLink =
+        document.getElementById("loginLink");
+
+    const signupLink =
+        document.getElementById("signupLink");
+
+    const logoutBtn =
+        document.getElementById("logoutBtn");
+
+    const addRecipeLink =
+        document.getElementById("addRecipeLink");
+
+    const myRecipesLink =
+        document.getElementById("myRecipesLink");
+
+
+    // ==============================
+    // SHOW/HIDE NAVIGATION LINKS
+    // ==============================
+
+    if (token) {
+
+        // User is logged in
+
+        loginLink.style.display = "none";
+
+        signupLink.style.display = "none";
+
+    } else {
+
+        // User is logged out
+
+        logoutBtn.style.display = "none";
+
+        addRecipeLink.style.display = "none";
+
+        myRecipesLink.style.display = "none";
+
+    }
+
+
+    // ==============================
+    // LOGOUT FUNCTION
+    // ==============================
+
+    function logout() {
+
+        localStorage.removeItem("token");
+
+        localStorage.removeItem("user");
+
+        window.location.href = "login.html";
+
+    }
+
+</script>
+
+
+</body>
+
+</html>
